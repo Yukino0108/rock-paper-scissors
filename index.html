@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>对战炽热金刚 · 剪刀石头布</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f2f5;
+            text-align: center;
+        }
+        .opponent {
+            font-size: 24px;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .choices {
+            margin: 30px 0;
+        }
+        .choice-btn {
+            padding: 12px 24px;
+            margin: 0 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .choice-btn:hover {
+            transform: scale(1.05);
+        }
+        #rock { background: #3498db; color: white; }
+        #scissors { background: #2ecc71; color: white; }
+        #paper { background: #f39c12; color: white; }
+        .result {
+            margin-top: 30px;
+            font-size: 20px;
+            min-height: 60px;
+            line-height: 60px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .win { color: #2ecc71; font-weight: bold; }
+        .lose { color: #e74c3c; font-weight: bold; }
+        .draw { color: #f39c12; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🔥 对战炽热金刚 🔥</h1>
+    <div class="opponent">你的对手是：炽热金刚</div>
+    <p>选择你的出招：</p>
+
+    <div class="choices">
+        <button class="choice-btn" id="rock" onclick="play('石头')">石头 ✊</button>
+        <button class="choice-btn" id="scissors" onclick="play('剪刀')">剪刀 ✌️</button>
+        <button class="choice-btn" id="paper" onclick="play('布')">布 ✋</button>
+    </div>
+
+    <div class="result" id="result">等待出招...</div>
+
+    <script>
+        const opponentName = "炽热金刚";
+
+        function play(playerChoice) {
+            const choices = ["石头", "剪刀", "布"];
+            const robotChoice = choices[Math.floor(Math.random() * 3)];
+            let resultText = "";
+            let resultClass = "";
+
+            if (playerChoice === robotChoice) {
+                resultText = `🤝 ${opponentName} 出了 ${robotChoice}，你出了 ${playerChoice} —— 平局！`;
+                resultClass = "draw";
+            } else if (
+                (playerChoice === "石头" && robotChoice === "剪刀") ||
+                (playerChoice === "剪刀" && robotChoice === "布") ||
+                (playerChoice === "布" && robotChoice === "石头")
+            ) {
+                resultText = `🎉 ${opponentName} 出了 ${robotChoice}，你出了 ${playerChoice} —— 你赢了！`;
+                resultClass = "win";
+            } else {
+                resultText = `💀 ${opponentName} 出了 ${robotChoice}，你出了 ${playerChoice} —— 你输了！`;
+                resultClass = "lose";
+            }
+
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerText = resultText;
+            resultDiv.className = `result ${resultClass}`;
+        }
+    </script>
+</body>
+</html>
